@@ -1,6 +1,6 @@
-from engine.noise import select
-from engine.mesh import normalize, heightmap_mesh, export_obj
-from engine.config import load_config, get_mesh, get_cmap
+from terrain.noise import select
+from terrain.mesh import normalize, heightmap_mesh, export_obj
+from terrain.config import load_config, get_mesh, get_cmap
 
 
 config  = load_config()

@@ -1,7 +1,7 @@
 from ursina import *
 from ursina.prefabs.first_person_controller import FirstPersonController
 
-from engine.config import load_config, get_mesh
+from terrain.config import load_config, get_mesh
 
 
 config  = load_config()
@@ -23,7 +23,7 @@ Sky()
 Entity(
     model=str(mesh),
     double_sided=True,
-    collider="box", # use "mesh" to consider height
+    collider="box", # Use "mesh" to consider height
 )
 
 Text(
@@ -33,7 +33,7 @@ Text(
 )
 
 player = FirstPersonController(
-    position=(Vec3((width / -2), ((scale*height_scale) / 2), (height / 2)))
+    position=(Vec3(-width / 2, height_scale + 5, height / 2))
 )
 
 player.jump_height = 2*scale
@@ -50,7 +50,7 @@ player.jump = air_jump
 
 def input(key):
     if key == "escape":
-        app.quit()
+        application.quit()
     
 
 if __name__ == "__main__":

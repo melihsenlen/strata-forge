@@ -4,7 +4,7 @@ A procedural terrain generation pipeline that covers the entire run.
 
 It composites fractal noise into heightmaps, converts them into 3D meshes, and drops you into a walkable first-person [Ursina](https://www.ursinaengine.org/) environment.
 
-<img src="noises/fbm.png" width="128"> <img src="noises/perlin.png" width="128"> <img src="noises/billow.png" width="128"> <img src="noises/ridged.png" width="128">
+<img src="samples/fbm.png" width="128"> <img src="samples/perlin.png" width="128"> <img src="samples/billow.png" width="128"> <img src="samples/ridged.png" width="128">
 
 ## Features
 
@@ -40,7 +40,7 @@ The steps below are for Windows:
 pip install noise
 ```
 
-## How the Terrain Gets Forged
+## Forging the Terrain
 
 Terrain here is just a grid of heights. The pipeline fills the grid with noise, rescales it into a fixed range, and stitches the grid into a mesh, a bit like draping a sheet over a field of pegs.
 
@@ -48,7 +48,7 @@ Terrain here is just a grid of heights. The pipeline fills the grid with noise, 
    
 2. **Presets:**
    - **Perlin** and **Simplex** are used as they come.
-   - **FBm** stacks `octaves` layers of Perlin noise. Each layer is `lacunarity` times finer and `persistance` times as strong as the one before, so small detail sits on top of broad shapes.
+   - **FBm** stacks `octaves` layers of Perlin noise. Each layer is `lacunarity` times finer and `persistence` times as strong as the one before, so small detail sits on top of broad shapes.
    - **Billow** and **Ridged** are built from FBm output. Billow takes the absolute value, which gives rounded, puffy hills. Ridged takes 1 minus the absolute value, which flips that into sharp ridge lines.
 
 3. **Normalize:** Heights are rescaled to the 0 to 1 range, so every preset ends up in the same range.
@@ -81,29 +81,29 @@ output:
 
 cmap: # colors based on height
   - { start: 0.00, color: [0.04, 0.14, 0.36], name: ocean }
-  - { start: 0.11, color: [0.16, 0.48, 0.68], name: shallows }
-  - { start: 0.15, color: [0.90, 0.83, 0.62], name: beach }
-  - { start: 0.19, color: [0.80, 0.78, 0.52], name: plains }
-  - { start: 0.34, color: [0.45, 0.65, 0.30], name: meadow }
+  - { start: 0.19, color: [0.16, 0.48, 0.68], name: shallows }
+  - { start: 0.28, color: [0.90, 0.83, 0.62], name: beach }
+  - { start: 0.29, color: [0.85, 0.83, 0.57], name: plains }
+  - { start: 0.42, color: [0.45, 0.65, 0.30], name: meadow }
   - { start: 0.52, color: [0.20, 0.45, 0.22], name: forest }
   - { start: 0.64, color: [0.30, 0.30, 0.32], name: rock }
   - { start: 0.71, color: [0.98, 0.99, 1.00], name: snow }
 ```
 
 - Set the `seed` to `0` to pick a random seed between 1 and 100 000 on each run.
-- `octaves`, `persistance` and `lacunarity` only affect FBm, Billow and Ridged.
+- `octaves`, `persistence` and `lacunarity` only affect FBm, Billow and Ridged.
 
 ## Usage
 
-### 1. Preview in the notebook
+### 1. Preview
 
 Open `analysis.ipynb` to plot the configured heightmap as a 3D surface.
 
 You don't need to generate a mesh in order to do this.
 
-<img src="noises/simplex.png" width="256">
+<img src="samples/simplex.png" width="256">
 
-### 2. Generate and export a mesh
+### 2. Export
 
 ```bash
 python generate.py
@@ -111,7 +111,7 @@ python generate.py
 
 This writes an OBJ file to `meshes/`, ready to import into Blender or MeshLab.
 
-### 3. Visualize in first-person
+### 3. Visualize
 
 ```bash
 python render.py
