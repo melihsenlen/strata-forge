@@ -28,7 +28,7 @@ def heightmap_mesh(hm: np.ndarray, height_scale: float) -> tuple[np.ndarray, np.
     faces[1::2] = np.stack([tr, br, bl], axis=1)
     return vertices, faces
 
-def export_obj(vertices: np.ndarray, faces: np.ndarray, cmap, path: str) -> None:
+def export(vertices: np.ndarray, faces: np.ndarray, cmap, path: str) -> None:
     starts, colors = np.asarray(cmap[0]), np.asarray(cmap[1])
 
     t = normalize(vertices[:, 1])

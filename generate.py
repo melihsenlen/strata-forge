@@ -1,14 +1,14 @@
 from terrain.noise import select
-from terrain.mesh import normalize, heightmap_mesh, export_obj
-from terrain.config import load_config, get_mesh, get_cmap
+from terrain.mesh import normalize, heightmap_mesh, export
+from terrain.config import load, mesh_path, cmap_rule
 
 
-config  = load_config()
-mesh    = get_mesh(config)
-cmap    = get_cmap(config)
+config = load()
+mesh   = mesh_path(config)
+cmap   = cmap_rule(config)
 
-noise   = config["noise"]
-terrain = config["terrain"]
+noise    = config["noise"]
+terrain  = config["terrain"]
 
 
 if __name__ == "__main__":
@@ -21,5 +21,5 @@ if __name__ == "__main__":
 
     # Exporting
     mesh.parent.mkdir(parents=True, exist_ok=True)
-    export_obj(vertices, faces, cmap, mesh)
+    export(vertices, faces, cmap, mesh)
     print(f"Exported: {mesh}")

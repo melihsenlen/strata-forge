@@ -1,11 +1,11 @@
 from ursina import *
 from ursina.prefabs.first_person_controller import FirstPersonController
 
-from terrain.config import load_config, get_mesh
+from terrain.config import load, mesh_path
 
 
-config  = load_config()
-mesh    = get_mesh(config)
+config = load()
+mesh   = mesh_path(config)
 
 terrain = config["terrain"]
 noise   = config["noise"]

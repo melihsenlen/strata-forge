@@ -40,7 +40,7 @@ The steps below are for Windows:
 pip install noise
 ```
 
-## Forging the Terrain
+## Forging The Terrain
 
 Terrain here is just a grid of heights. The pipeline fills the grid with noise, rescales it into a fixed range, and stitches the grid into a mesh, a bit like draping a sheet over a field of pegs.
 
@@ -57,7 +57,7 @@ Terrain here is just a grid of heights. The pipeline fills the grid with noise, 
 
 ## Configuration
 
-Settings live in `config.yaml`. The defaults are a 512x512 FBm terrain with a fixed seed (42):
+Settings live in `config.yaml`:
 
 ```yaml
 terrain:
@@ -67,8 +67,8 @@ terrain:
 noise:
   type: "fbm" # fbm | perlin | simplex | billow | ridged
   seed: 42    # iykyk ;)
-  scale: 50.0
-  height_scale: 40.0
+  scale: 50
+  height_scale: 40
 
   # not used for perlin and simplex
   octaves: 4
@@ -76,10 +76,9 @@ noise:
   lacunarity: 2.0
 
 output:
-  mesh_dir: "meshes/"
-  mesh_name: "terrain.obj"
+  file: "meshes/mesh.obj"
 
-cmap: # colors based on height
+cmap:
   - { start: 0.00, color: [0.04, 0.14, 0.36], name: ocean }
   - { start: 0.19, color: [0.16, 0.48, 0.68], name: shallows }
   - { start: 0.28, color: [0.90, 0.83, 0.62], name: beach }
@@ -95,15 +94,13 @@ cmap: # colors based on height
 
 ## Usage
 
-### 1. Preview
+### Preview
 
-Open `analysis.ipynb` to plot the configured heightmap as a 3D surface.
-
-You don't need to generate a mesh in order to do this.
+Open `analysis.ipynb` to plot the configured heightmap as a 3D surface. You don't need to generate a mesh in order to do this.
 
 <img src="samples/simplex.png" width="256">
 
-### 2. Export
+### Export
 
 ```bash
 python generate.py
@@ -111,7 +108,7 @@ python generate.py
 
 This writes an OBJ file to `meshes/`, ready to import into Blender or MeshLab.
 
-### 3. Visualize
+### Visualize
 
 ```bash
 python render.py
